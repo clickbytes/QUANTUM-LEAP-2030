@@ -1,12 +1,16 @@
 # QUANTUM-LEAP 2030
 
+> **QUANTUM-LEAP 2030 is a highly speculative concept.** Similar projects already exist, including [BOINC](https://boinc.berkeley.edu/) and [Science United](https://scienceunited.org/).
+>
+> The idea is simple. What if we already have much of what we need to solve some of our hardest problems? The knowledge, time and computing power are spread across millions of people. **By pooling what each of us can offer, we could bring more solutions within reach.**
+
 ![Sam Beckett and Al Calavicci introduce a shared research network.](assets/mission.png)
 
 **A small lab has 10,000 stars to check before morning. Its computers can handle 6,000. Could yours help with the rest?**
 
 QUANTUM-LEAP is an idea for a network of independent labs and people who share computing power. A lab can ask for help today and lend its spare machines tomorrow. You could join from a browser tab and keep using your computer.
 
-> **Concept only.** The screens tell one fictional story. No software runs from this page. The measurements, deadlines and credits are examples.
+*This walkthrough is fictional. No software runs from this page. The measurements, deadlines and credits are examples.*
 
 ## 1. The lab asks for help
 
