@@ -2,93 +2,95 @@
 
 ![Sam Beckett and Al Calavicci introduce a shared research network.](assets/mission.png)
 
-**Could your computer help find a planet while you write an email?**
+**A small lab has 10,000 stars to check before morning. Its computers can handle 6,000. Could yours help with the rest?**
 
-Open a browser tab, pick a research mission and choose how much of your computer to share. Press **Start contributing**. Small batches of work arrive in the tab. Your computer checks the data, sends back results and asks for the next batch. You can keep using your computer the whole time.
+QUANTUM-LEAP is an idea for a network of independent labs and people who share computing power. A lab can ask for help today and lend its spare machines tomorrow. You could join from a browser tab and keep using your computer.
 
-> **Concept preview** · The missions, controls, data and rewards below are examples. This repository presents a design. It does not run jobs or connect to a live network.
+> **Concept only.** The screens tell one fictional story. No software runs from this page. The measurements, deadlines and credits are examples.
 
-## 01 · Choose a mission
+## 1. The lab asks for help
 
 ![Sam wonders whether a planet is hiding in the data.](assets/sam.png)
 
-![Four illustrated missions. Another Earth looks for transits, Sky Watch tracks moving objects, The Unsolved tests numbers and Inside Matter simulates particle collisions.](assets/missions.png)
+Sky Survey Lab is looking for planets. Its researchers want to check whether any stars dim at regular intervals. They divide the work into **100 small jobs**, called batches. Each one contains brightness measurements for 100 stars.
 
-| Mission | What arrives in one batch | What your computer sends back |
-| --- | --- | --- |
-| **Another Earth** | Brightness measurements from 100 stars | Stars that dim at regular intervals, with the times of each dip |
-| **Sky Watch** | Four images of the same patch of sky | Positions of dots that appear to move against the background stars |
-| **The Unsolved** | A range of positive integers for the Collatz conjecture | Which numbers reached 1 and which still need checking when the run stops |
-| **Inside Matter** | Settings for simulated particle collisions involving quarks | Counts of the particle patterns predicted by the model |
+The lab keeps 60 batches on its own computers and offers the remaining 40 to the network. It sets a spending limit of **50 credits** and offers **one credit per verified batch**.
 
-For **The Unsolved**, halve even numbers and multiply odd numbers by three and add one. Repeat. Checking a range cannot prove the rule reaches 1 for every positive integer.
+![Sky Survey Lab runs 60 batches locally. The exchange routes 28 to a partner lab and 12 to your browser. Results return to Sky Survey Lab.](assets/network.png)
 
-Pick one mission or divide your available research time among several. A 50/50 split gives two missions equal time within your chosen budget. Each lab would show the work, expected resource needs and any reward before you join.
+The **exchange** is a shared job board. It matches requests with people and labs that have opted in. Each lab keeps its own computers, projects and rules. A lab can work offline and connect only when it wants to share or request work. Only the data and instructions approved for a particular job leave the lab.
 
-## 02 · Keep using your computer
+## 2. You open a tab and choose a mission
 
-![Al says you can leave the tab open and get on with your day.](assets/al.png)
+![Four research missions covering planets, asteroids, mathematics and particle physics.](assets/missions.png)
 
-Imagine you’re writing a report. You give **Another Earth** a modest CPU target, allow 512 MB for its working data and leave the graphics card free. When a video call starts, you can turn the workload down or pause it.
-
-![Browser session running alongside other work. Batch AE-042 is 78% complete. CPU target 10%, working data budget 512 MB, GPU off.](assets/console.png)
-
-| When you want to contribute | How it works |
+| Choose a mission | Your computer would… |
 | --- | --- |
-| **While I work** | Run small batches alongside everyday tasks. Adjust the pace or pause at any time. |
-| **Only when idle** | Use an optional desktop client to pause research when you return. |
-| **Dedicated session** | Let a capable desktop use more CPU or GPU for a set time. Heavy use can slow other apps, drain the battery and increase heat. |
+| **Another Earth** | Look for a star that dims each time a planet passes in front of it. |
+| **Sky Watch** | Compare sky images and flag moving dots that might be asteroids. |
+| **The Unsolved** | Try the Collatz number puzzle for a range of positive integers and record which ones reach 1. |
+| **Inside Matter** | Simulate particle collisions and count patterns predicted by a model of how quarks behave. |
 
-**Share resources separately.** CPU controls the pace of calculations. The RAM budget guides how much data to load at once. GPU acceleration is opt-in for supported jobs and devices. A desktop client could also set budgets for video memory, disk space and network traffic.
+You can split your research time between missions. For this session, you choose **Another Earth**. Before you press **Start contributing**, you see who requested the work, what it uses and what the lab offers in return.
 
-In a browser, CPU targets and working memory budgets are estimates. The tab cannot guarantee a fixed share of the whole computer. A browser may [freeze or discard a background tab](https://developer.chrome.com/docs/web-platform/page-lifecycle-api). Closing it stops local work. The network can reassign unfinished batches. An optional desktop service could continue independently, with a visible status icon and a stop control.
+## 3. Your computer checks the stars while you work
 
-## 03 · See what your tab is doing
+![Al suggests checking stars in the next tab while you finish your report.](assets/al.png)
 
-**Another Earth · Batch AE-042 · 78 of 100 stars checked**
+You’re writing a report. You give the research tab a **10% CPU target**, allow **512 MB of RAM** for its data and keep the **GPU off**. You can turn the pace down, pause for a video call or stop altogether.
 
-A planet crossing in front of a star can briefly block some of its light. Your computer looks for small dips that repeat at regular intervals. The graph below shows one simulated star in this batch.
+![The Another Earth tab shows Sky Survey Lab, batch AE-042, 78 of 100 stars checked, one signal flagged and estimated resource use.](assets/console.png)
 
-![Three similar dips in the simulated star’s brightness on days 2, 5 and 8.](assets/test.png)
+**What happens in the tab?** It requests one batch, runs an approved check and sends back the measurements with the batch ID and method version. Once the lab acknowledges receipt, the tab requests another batch. If you close it halfway through, the network can offer that unfinished job to someone else.
 
-![Sam asks whether the star will dim again on day 11.](assets/clue.png)
+<details>
+<summary>Can I contribute only when my computer is idle, or dedicate a whole machine?</summary>
 
-The three dips are roughly three days apart. Your tab flags the star for review. A pair of eclipsing stars or a measurement error could produce a similar signal. Finding a pattern is only the first step.
+Yes, both would be options in the proposed desktop app. You could run a background service on a schedule, pause when you return or devote a machine to longer jobs. A status icon would show the current mission and let you stop it.
 
-## 04 · Follow a batch through the network
+You could enable GPU acceleration for compatible jobs and set separate budgets for video memory, storage and data transfers. Heavy workloads can slow other apps and increase energy use.
 
-![Labs post tasks. The exchange assigns batches to browsers, desktop clients and independent reviewers. Evidence goes back to the lab.](assets/network.png)
+Browser settings are approximate. A tab cannot guarantee a fixed share of your whole computer, and a browser can [suspend or discard a background tab](https://developer.chrome.com/docs/web-platform/page-lifecycle-api).
 
-1. **A lab posts a question.** It splits a large dataset into small packages. Each package includes a batch ID, data, an approved analysis method and version, resource needs and a description of the expected result.
-2. **The exchange finds a match.** Your tab requests work for a mission you selected. It checks that the batch fits your settings before running the approved method.
-3. **Your computer returns a report.** It sends the batch ID, method version and measurements, even if nothing interesting turned up. The exchange acknowledges the report before the tab requests more work.
-4. **Another computer checks the result.** A repeat run can catch calculation errors. If the reports disagree, the lab investigates. Confirming a planet would still require further evidence.
+</details>
 
-![Al explains that repeating a calculation and finding a planet are different things.](assets/check.png)
+## 4. One star catches your attention
 
-## 05 · What did your computer contribute?
+In batch **AE-042**, star 78 gets a little dimmer on days 2, 5 and 8. The dips are three days apart.
 
-![Example session report. Twelve batches returned, ten verified and two pending. One signal awaits review.](assets/report.png)
+![Simulated brightness drops from about 100% to 99% three times in ten days.](assets/test.png)
 
-The session report separates **work completed** from **discoveries confirmed**. A batch with no unusual signals still tells the lab which data has been checked.
+![Sam wonders what will happen on day eleven.](assets/clue.png)
 
-A participating lab could offer discounts on lab access or credits to request computing time for your own project. Only verified work would earn credit, including valid negative results. The lab would publish its terms in advance. Electricity costs and the value of credits remain open questions.
+Your tab flags the pattern. A second computer at Sky Survey Lab repeats the calculation. The lab can then look for more observations, including day 11. Eclipsing stars or a faulty measurement could also explain the dips.
 
-## 06 · Give an agent a question of its own
+![Al explains why two computers agreeing on the numbers does not confirm a planet.](assets/check.png)
 
-A browser can follow a fixed recipe. You could also authorize an agent to choose its next test within limits you set.
+## 5. You and the lab see the same results
 
-For example, the lab asks whether the three-day pattern survives a change in how noisy measurements are handled. A local agent tries two approved methods, compares the results and records where they disagree. It stops after two runs or ten minutes, whichever comes first.
+**Your view.** In one hour your computer returned 12 batches covering 1,200 stars. Ten passed verification. Two are still being checked. You earned 10 credits, even though only one star stood out.
 
-An external agent could review the same question with your permission. You would see exactly what data it receives and set a spending limit first. The lab reviews the evidence before adopting a conclusion.
+![Contributor report with ten verified batches, two pending and one signal awaiting review.](assets/report.png)
+
+**The lab’s view.** A partner lab returned the other 28 batches. All 28 passed. Sky Survey Lab has now paid 38 credits and is holding two for your pending results. The remaining 10 credits were never committed.
+
+![Lab budget of 50 credits. 38 paid, 2 reserved and 10 available. The lab can spend at most 40 on this order.](assets/budget.png)
+
+If a check fails, the lab reviews both reports before settling the disputed batch. A retry uses the same reservation. A batch that finds nothing still earns credit when verified.
+
+## 6. Tomorrow, the roles can switch
+
+Suppose you have a question of your own. You could start a small lab, connect your machines and spend the 10 credits you earned on up to 10 outside checks at the same rate. Sky Survey Lab could volunteer its computers this time. A participating lab might also offer a discount on its services.
+
+**Can you ask for more than a calculation?** You could ask an AI agent to test whether the three-day pattern survives two different ways of handling noisy data. Give it two runs or ten minutes, whichever comes first. The agent chooses the next test and returns its evidence. You approve the data and spending limit before any work goes to an outside agent.
 
 ---
 
-*An unofficial fan concept inspired by Quantum Leap. The following mission is fictional. All dialogue was written for this walkthrough.*
+*An unofficial fan concept inspired by Quantum Leap. The final mission is fictional. Sam and Al’s dialogue was written for this walkthrough.*
 
-## Special mission · Project Quantum Leap
+## One last request from Al
 
-![Al has one last request for the contributors.](assets/final.png)
+![Al asks for help finding his best friend.](assets/final.png)
 
 Dr. Sam Beckett never returned home.
 
