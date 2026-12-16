@@ -103,7 +103,11 @@ The rules for issuing initial credits, funding research and preventing abuse wou
 
 ## 6. Tomorrow, the roles can switch
 
-Suppose you have a question of your own. You could start a small lab, connect your machines and spend the 10 credits you earned on up to 10 outside checks at the same example rate. Sky Survey Lab could volunteer its computers this time. Other jobs might have different rewards or resource requirements.
+**The purpose of research credits is to help people finish the research they have already devoted themselves to.** A researcher or an independent lab may have invested months or years of time, expertise and computing resources in a promising project, only to run out of capacity before reaching a conclusion. By contributing to other research, they could earn credits and use them to request the remaining calculations, independent checks or specialist assistance their own project needs.
+
+Suppose you have a research project of your own. You could connect your machines and spend the 10 credits you earned on up to 10 outside checks at the same example rate. Sky Survey Lab could volunteer its computers this time. Other jobs might have different rewards or resource requirements.
+
+The idea is to turn shared contributions into research continuity, not to accumulate credits for their own sake. Completion means reaching a defensible conclusion, including a negative result or a well-founded decision to stop; nobody should be pressured to continue unsupported work simply because they have already invested time in it.
 
 **Can you ask for more than a calculation?** You could ask an AI agent to test whether the three-day pattern survives two different ways of handling noisy data. Give it two runs or ten minutes, whichever comes first. The agent proposes or chooses the next permitted test and returns its evidence. You approve the data, permitted tools and spending limit before any work goes to an outside agent.
 
