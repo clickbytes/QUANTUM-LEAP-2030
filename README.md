@@ -111,40 +111,30 @@ A small lab could also request help from a human researcher. Perhaps there is a 
 
 ## 7. What if we mined knowledge instead?
 
-<table>
-  <tr>
-    <td align="center" width="90"><img src="assets/al-badge.svg" alt="Al Calavicci" width="72"></td>
-    <td><strong>AL</strong><p>Sam, in 2026, people use computers to mine virtual money, like Bitcoin.</p></td>
-  </tr>
-  <tr>
-    <td align="center" width="90"><img src="assets/sam-badge.svg" alt="Dr. Sam Beckett" width="72"></td>
-    <td><em>Sam looks confused.</em><p><strong>SAM</strong></p><p>What's Bitcoin?</p></td>
-  </tr>
-  <tr>
-    <td align="center" width="90"><img src="assets/al-badge.svg" alt="Al Calavicci" width="72"></td>
-    <td><strong>AL</strong><p>Never mind, Sam. It's a long story. The point is, millions of computers are out there, doing calculations day and night.</p></td>
-  </tr>
-  <tr>
-    <td align="center" width="90"><img src="assets/sam-badge.svg" alt="Dr. Sam Beckett" width="72"></td>
-    <td><strong>SAM</strong><p>Couldn't they use some of that computing power to solve scientific problems?</p></td>
-  </tr>
-  <tr>
-    <td align="center" width="90"><img src="assets/al-badge.svg" alt="Al Calavicci" width="72"></td>
-    <td><strong>AL</strong><p>That's exactly what I'm getting at! Instead of mining virtual money, they could mine knowledge.</p></td>
-  </tr>
-  <tr>
-    <td align="center" width="90"><img src="assets/sam-badge.svg" alt="Dr. Sam Beckett" width="72"></td>
-    <td><strong>SAM</strong><p>And what if somebody doesn't have a powerful computer, but has a really good idea?</p></td>
-  </tr>
-  <tr>
-    <td align="center" width="90"><img src="assets/al-badge.svg" alt="Al Calavicci" width="72"></td>
-    <td><strong>AL</strong><p>Well, if that idea points a thousand computers in the right direction, it might be worth more than all those computers put together.</p></td>
-  </tr>
-  <tr>
-    <td align="center" width="90"><img src="assets/sam-badge.svg" alt="Dr. Sam Beckett" width="72"></td>
-    <td><strong>SAM</strong><p>Now that's a future I'd like to see, Al.</p></td>
-  </tr>
-</table>
+![Illustrated conversation: Al on the left tells Sam about Bitcoin; their discussion turns to using computing power and good ideas to mine knowledge.](assets/research-mining-chat.svg)
+
+<details>
+<summary>Read the dialogue</summary>
+
+**Al:** Sam, in 2026, people use computers to mine virtual money, like Bitcoin.
+
+*Sam looks confused.*
+
+**Sam:** What's Bitcoin?
+
+**Al:** Never mind, Sam. It's a long story. The point is, millions of computers are out there, doing calculations day and night.
+
+**Sam:** Couldn't they use some of that computing power to solve scientific problems?
+
+**Al:** That's exactly what I'm getting at! Instead of mining virtual money, they could mine knowledge.
+
+**Sam:** And what if somebody doesn't have a powerful computer, but has a really good idea?
+
+**Al:** Well, if that idea points a thousand computers in the right direction, it might be worth more than all those computers put together.
+
+**Sam:** Now that's a future I'd like to see, Al.
+
+</details>
 
 ### Research Mining
 
