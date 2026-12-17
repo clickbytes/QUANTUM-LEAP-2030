@@ -119,15 +119,21 @@ Illustrative difficulty bands: D1 ready-to-run bounded calculation; D2 reproduce
 
 Budgets and choices are local: a lab or sponsor may publish explicit criteria and compare eligible proposals within its challenge, including disagreements and uncertainty. Avoid centralising research priorities or rewarding popularity, volume, claims of novelty without evidence, or a particular scientific outcome. Use negative results, foundational curiosity, and longer-horizon research as legitimate contributions.
 
-## 7a. Research track: QUANTUM, the way home
+### Research track: QUANTUM, the way home
 
 The walkthrough's personal mission asks whether any physics could bring Sam home. It is a fictional motive over real questions: models of closed timelike curves, limits on signalling with entanglement, and spacetime solutions with their requirements. No time-travel method is claimed or expected. Each direction needs a stated failure condition, and a documented closed route is a valid result. It follows the same work-package, review and attribution rules as any other track.
+
+### Robotics
+
+A proposed mission on how robots see, touch and move with less power. Its first question: **can one sensor deliver colour and depth in full sunlight?**
+
+This is not a new idea. Ouster announced [REV8, a lidar with native colour](https://ouster.com/insights/blog/introducing-rev8-os-family), in May 2026 ([TechCrunch](https://techcrunch.com/2026/05/04/ousters-new-color-lidar-is-coming-to-replace-cameras/) reports SPAD detectors for both), and research has shown [a megapixel SPAD sensor giving colour and depth](https://pmc.ncbi.nlm.nih.gov/articles/PMC12608571/). The open work proposed here is independent evaluation: simulate photon counts under sunlight within eye-safe laser power, compare against a calibrated camera plus lidar pair, and state thresholds before running. A negative answer is a valid result. No simulation or data for this mission exists in the repository yet.
 
 ## 8. Credits and reward integrity
 
 Credits are proposed service-accounting units for research continuity; no tradable token, monetary valuation, mining emission, cash redemption or guaranteed income. A voluntary mission can be free. Disclosed allocations, sponsor grants or prior contributions could supply initial balances; issuance and governance must be designed separately.
 
-Before publishing a paid package, reserve the agreed maximum payout against a funded balance. Settle accepted work once against the reservation. Release unused amounts; record disputes, retries, corrections and cancellations. The illustrative star-survey ledger: available 10, reserved 2, paid 38, starting budget 50; maximum order payout 40. Payments for review, rework or direction/discovery bonuses need separate disclosed reservations and do not silently consume the same budget.
+Before publishing a paid package, reserve the agreed maximum payout against a funded balance. Settle accepted work once against the reservation. Release unused amounts; record disputes, retries, corrections and cancellations. A standalone example of a star-survey ledger: available 10, reserved 2, paid 38, starting budget 50; maximum order payout 40. Payments for review, rework or direction/discovery bonuses need separate disclosed reservations and do not silently consume the same budget.
 
 The walkthrough names four contribution types: Compute (approved calculations), Verify (replication, review, counterevidence), Direction (a useful methodology or next test) and Data (a documented sample). Pay only under a predeclared rule and confirmed budget; do not automatically pay based on the profile score or on confirming a favored claim. Separate credit recognition from authorship and academic merit. Attribution must allow multiple contributors and preserve prior work. Independent review, conflict disclosure, anti-duplicate checks, appeal and correction help limit gaming, collusion and irrelevant submissions.
 
