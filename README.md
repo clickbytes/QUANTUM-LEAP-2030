@@ -75,7 +75,7 @@ Your lab can stay private and share only what you choose.
 
 Separate, optional projects: [PULSE](https://github.com/clickbytes/PULSE) (research workspace), [LINKZ](https://github.com/clickbytes/LINKZ) (knowledge exchange), [LAMB](https://github.com/clickbytes/LAMB) (language research).
 
-**Join in:** add a sample, propose a direction or challenge a result. See [CONTRIBUTING.md](CONTRIBUTING.md).
+**Join in:** add a sample, propose a direction or challenge a result. See [CONTRIBUTING.md](https://github.com/clickbytes/QUANTUM-LEAP-2030/blob/main/CONTRIBUTING.md).
 
 ## QUANTUM, the way home
 
