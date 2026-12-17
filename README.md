@@ -1,119 +1,142 @@
 # QUANTUM-LEAP 2030
 
-> **QUANTUM-LEAP 2030 is a highly speculative concept.** Similar projects already exist, including [BOINC](https://boinc.berkeley.edu/) and [Science United](https://scienceunited.org/).
+> **QUANTUM-LEAP 2030 is a highly speculative concept.** Related initiatives already exist, including [BOINC](https://boinc.berkeley.edu/) and [Science United](https://scienceunited.org/).
 >
-> The idea is simple. What if we already have much of what we need to solve some of our hardest problems? The knowledge, time and computing power are spread across millions of people. **By pooling what each of us can offer, we could bring more solutions within reach.**
+> What if much of the knowledge, time and computing power needed to address humanity's hardest problems was already within reach, but scattered across millions of people? **Instead of centralising science, what if we connected independent researchers and helped each other finish what we started?**
 
 ![Sam Beckett and Al Calavicci introduce a shared research network.](assets/mission.png)
 
-**A small lab has 10,000 stars to check before morning. Its computers can handle 6,000. Could yours help with the rest?**
+QUANTUM-LEAP imagines an open research network where anyone could follow scientific projects, contribute spare computing power, propose research directions, or establish an independent lab. You could work alone, collaborate with others, and ask for help with the parts of your research you cannot complete by yourself.
 
-QUANTUM-LEAP imagines a network of independent labs and people who share computing power, research ideas and expertise. A lab can ask for help today and lend its spare machines tomorrow. You could contribute from a browser tab, dedicate a machine, or propose a better way to solve a problem.
+*This is a fictional illustrated walkthrough and a proposed system, not a live service. No software runs from this README. All research results, timings, budgets and rewards shown here are examples. No discovery, income or financial return is claimed.*
 
-*This is a fictional walkthrough of a proposed system, not a live service. No software runs from this page. The measurements, timings, deadlines and research credits are illustrative; no real discovery or financial return is claimed.*
+## ACT I — What if we worked together?
 
-## 1. The lab asks for help
+### 1. A small lab has 10,000 stars to check before morning
 
 ![Sam wonders whether a planet is hiding in the data.](assets/sam.png)
 
-Sky Survey Lab is looking for planets. Its researchers want to check whether any stars dim at regular intervals. They divide the work into **100 small jobs**, called batches. Each one contains brightness measurements for 100 stars.
-
-The lab keeps 60 batches on its own computers and offers the remaining 40 to the network. It has a budget of **50 research credits** and offers **one credit per verified batch**, with a maximum payout of 40 credits for this order.
+Sky Survey Lab is looking for planets. Its researchers divide the brightness measurements of 10,000 stars into 100 batches, each covering 100 stars. Their machines can handle 60 batches before morning. They offer 40 to the exchange, at one research credit per verified batch. Their spending limit is 50 credits; the maximum payout for this order is 40.
 
 ![Sky Survey Lab runs 60 batches locally. The exchange routes 28 to a partner lab and 12 to your browser. Results return to Sky Survey Lab.](assets/network.png)
 
-The **exchange** is a shared job board that matches requests with people and labs that have opted in. Every lab keeps control of its own machines, projects and rules. A lab can work offline and connect only when it wants to share or request work. Only the data and instructions approved for a particular job leave the lab.
+**Could your computer help with the rest?**
 
-A request tells participants what will be computed, what data and resources are needed, how results will be checked and what the reward is. Labs could also publish clearly labelled volunteer jobs with no reward.
+The exchange is a shared job board that matches approved research requests with people and labs that have opted in. Every lab retains its own projects, machines and rules. Only the data and instructions approved for a particular request leave the lab.
 
-## 2. You open a tab and choose a mission
+### 2. Choose something that matters to you
 
-![Four research missions covering planets, asteroids, mathematics and particle physics.](assets/missions.png)
+![Four example research missions covering planets, asteroids, mathematics and particle physics.](assets/missions.png)
 
-| Choose a mission | Your computer would… |
-| --- | --- |
-| **Another Earth** | Search brightness measurements for repeating dips that might indicate a planet passing in front of a star. |
-| **Sky Watch** | Compare sky images and flag moving dots that might be asteroids. |
-| **The Unsolved** | Test the Collatz conjecture on a specified finite range of positive integers and record the results. |
-| **Inside Matter** | Simulate particle collisions under a specified model and count patterns predicted by that model. |
+Different research missions could unlock different opportunities. Some involve accessible computational tasks; others require specialist expertise, new observations or laboratory facilities.
 
-None of these tasks alone confirms an astronomical discovery, proves the Collatz conjecture or establishes a physical theory. They produce evidence that researchers can review.
+| Example mission | What you could investigate | What progress could enable |
+| --- | --- | --- |
+| **Another Earth** | Repeating dips in stellar brightness | Better candidates for follow-up and understanding planetary systems |
+| **Sky Watch** | Moving objects and orbital uncertainty | Improved planetary-defence observations and risk assessment |
+| **The Unsolved** | Bounded mathematical tests, counterexamples and proofs | New mathematical methods and tools |
+| **Inside Matter** | Predictions of specified physical models | Better constraints on theories and new questions |
+| **Energy & Materials** | Comparison of material properties and storage models | Safer, more effective and accessible energy technologies |
+| **Lifeline** | Public, approved health-research datasets and diagnostic evaluation | Better evidence for future medical research |
+| **Blue Horizon** | Water, environmental and climate-model scenarios | Better understanding of risks and adaptation options |
 
-You can split your research time between missions, or choose only one. For this session, you choose **Another Earth**. Before you press **Start contributing**, you see who requested the work, what it uses and what the lab offers in return.
+These are proposed mission areas, not active research programmes. A flagged signal is not a confirmed discovery, a finite Collatz test is not a proof, and a simulation does not establish a physical theory. Health or other sensitive research would need appropriate specialist, ethical and safety oversight; it is outside the first worker pilot.
 
-## 3. Your computer checks the stars while you work
+A mission could include opportunities to contribute, prerequisites, open questions, expected resources, how results will be evaluated, and what other research it might help. You can follow a mission without contributing, donate resources voluntarily, or accept a clearly defined paid-in-credits request.
+
+### 3. Your computer checks the stars while you work
 
 ![Al suggests checking stars in the next tab while you finish your report.](assets/al.png)
 
-You’re writing a report. You give the research tab a **10% CPU target**, allow **512 MB of RAM** for its working data and keep the **GPU off**. You can turn the pace down, pause for a video call or stop altogether.
+You are writing a report. You open Another Earth, set a **10% CPU target**, allow **512 MB of working data**, and keep the **GPU off**. You can pause, stop or adjust the pace at any time.
 
 ![The Another Earth tab shows Sky Survey Lab, batch AE-042, 78 of 100 stars checked, one signal flagged and estimated resource use.](assets/console.png)
 
-**What happens in the tab?** It requests one batch, runs an approved check and sends back the measurements with the batch ID, data version and method version. Once the lab acknowledges receipt, the tab can request another batch. If you close it halfway through, an unfinished job can be reassigned without paying twice for the same accepted work.
+The proposed worker requests an approved batch, executes the versioned check and returns results with the job, data and method identifiers. An unfinished batch may be reassigned without paying twice for the same accepted work.
 
-<details>
-<summary>Can I contribute only when my computer is idle, or dedicate a whole machine?</summary>
-
-Yes, both would be options in the proposed desktop app. You could run a background service on a schedule, pause when you return or devote a machine to longer jobs. A status icon would show the current mission and let you stop it.
-
-You could enable GPU acceleration for compatible jobs and set separate budgets for video memory, storage and data transfers. Heavy workloads can slow other apps, produce heat and increase energy use. Use would always be opt-in, visible and interruptible.
-
-Browser settings are approximate. A tab cannot guarantee a fixed share of your whole computer or enforce a system-wide RAM limit, and a browser can [suspend or discard a background tab](https://developer.chrome.com/docs/web-platform/page-lifecycle-api). The 10% and 512 MB in this walkthrough are targets for the proposed worker, not guaranteed operating-system limits.
-
-</details>
-
-## 4. One star catches your attention
-
-In batch **AE-042**, star 78 gets a little dimmer on days 2, 5 and 8. The dips are three days apart.
+Star 78 in batch AE-042 gets a little dimmer on days 2, 5 and 8.
 
 ![Simulated brightness drops from about 100% to 99% three times in ten days.](assets/test.png)
 
 ![Sam wonders what will happen on day eleven.](assets/clue.png)
 
-Your tab flags the pattern. A second computer at Sky Survey Lab repeats the calculation. The lab can then look for more observations, including day 11. Eclipsing stars, noise or a faulty measurement could also explain the dips.
+A second computer repeats the calculation. The researchers can check other explanations, such as noise, measurement faults or eclipsing stars, and look for additional observations.
 
 ![Al explains why two computers agreeing on the numbers does not confirm a planet.](assets/check.png)
 
-There is an important distinction: **verifying a computation is not the same as validating a scientific conclusion.** Repeating the same calculation can catch some errors, but it may also repeat a shared flaw. Depending on the task, researchers may need independent methods, control data, new observations or expert review.
+**Verifying a computation is not the same as validating a scientific conclusion.** Independent methods, control data, new observations and expert review may be needed. Correct results that find nothing still count.
 
-A signal worth investigating is still a useful result, even if it later turns out not to be a planet.
-
-## 5. You and the lab see the same results
-
-**Your view.** In this fictional one-hour session, your computer returned 12 batches covering 1,200 stars. Ten passed verification. Two are still being checked. You earned 10 credits, even though only one star stood out and no planet has been confirmed.
+In this fictional one-hour session, your computer returned 12 batches covering 1,200 stars. Ten are verified, two remain pending, and you earned 10 credits. No planet has been confirmed.
 
 ![Contributor report with ten verified batches, two pending and one signal awaiting review.](assets/report.png)
 
-**The lab’s view.** A partner lab returned the other 28 batches. All 28 passed. Sky Survey Lab has now paid 38 credits and is holding two for your pending results. The remaining 10 credits were never committed.
+The partner lab completed the other 28 batches. Sky Survey Lab has paid 38 credits, reserved two for pending checks and has ten uncommitted credits left.
 
 ![Lab budget of 50 credits. 38 paid, 2 reserved and 10 available. The lab can spend at most 40 on this order.](assets/budget.png)
 
-If a check fails, the lab reviews the evidence before settling the disputed batch. A retry uses the same reservation; each accepted batch is paid once. A batch that finds nothing still earns its credit when verified.
-
 <details>
-<summary>Where do credits come from?</summary>
+<summary>Can I contribute through a browser or dedicate an entire machine?</summary>
 
-Research credits are proposed accounting units for exchanging services, not a cryptocurrency or a promise of money. In this example the lab already has a balance of 50 credits, perhaps earned by completing earlier work or allocated through a research programme.
+Both are proposed options. The browser worker would use approved calculations and user-controlled resource targets. A future native background worker could run during idle time, on a schedule or on dedicated machines, with compatible CPU/GPU workloads. It would always be opt-in, visible and interruptible. Resource use, heat, electricity and network transfers matter.
 
-Before publishing a paid job, the exchange would reserve its maximum payout. Verified work transfers the reserved credits to contributors; unused reservations return to the requester. Verification overhead, disputes and any bonus rewards would require separately disclosed resources or budgets.
-
-The rules for issuing initial credits, funding research and preventing abuse would need to be designed and tested. There is no live credit system, market price, guaranteed income or cash redemption.
+Browser settings are approximate: a tab cannot guarantee a fixed share of the entire computer or a system-wide RAM limit, and a browser can [suspend or discard a background tab](https://developer.chrome.com/docs/web-platform/page-lifecycle-api). The illustrated resource settings and performance are not measurements or guarantees.
 
 </details>
 
-## 6. Tomorrow, the roles can switch
+## ACT II — Everyone can have a lab
 
-**The purpose of research credits is to help people finish the research they have already devoted themselves to.** A researcher or an independent lab may have invested months or years of time, expertise and computing resources in a promising project, only to run out of capacity before reaching a conclusion. By contributing to other research, they could earn credits and use them to request the remaining calculations, independent checks or specialist assistance their own project needs.
+### 4. Start your own lab
 
-Suppose you have a research project of your own. You could connect your machines and spend the 10 credits you earned on up to 10 outside checks at the same example rate. Sky Survey Lab could volunteer its computers this time. Other jobs might have different rewards or resource requirements.
+You do not need to be a university or large institution to create a research workspace. You might be a student, an independent researcher, a small team or someone with a question that has never been answered.
 
-The idea is to turn shared contributions into research continuity, not to accumulate credits for their own sake. Completion means reaching a defensible conclusion, including a negative result or a well-founded decision to stop; nobody should be pressured to continue unsupported work simply because they have already invested time in it.
+[PULSE — Research Studio](https://github.com/clickbytes/PULSE) is an independently developed concept for a local-first, extensible research IDE.
 
-**Can you ask for more than a calculation?** You could ask an AI agent to test whether the three-day pattern survives two different ways of handling noisy data. Give it two runs or ten minutes, whichever comes first. The agent proposes or chooses the next permitted test and returns its evidence. You approve the data, permitted tools and spending limit before any work goes to an outside agent.
+![PULSE user-provided concept mockup: a research workspace showing projects, a claim linked to supporting and challenging evidence, and a research timeline. Synthetic example, not a running production service.](assets/pulse-research-studio.webp)
 
-A small lab could also request help from a human researcher. Perhaps there is a better way to select the stars that deserve more expensive analysis.
+*PULSE concept screenshot: synthetic SEED research data; not a screenshot of an implemented QUANTUM-LEAP integration.*
 
-## 7. What if we mined knowledge instead?
+Create a lab for yourself or invite other people. Add existing projects or start with an empty research question. Record hypotheses, claims, experiments, data, findings, revisions and decisions. Trace a claim back to the evidence that supports or challenges it.
+
+Extensions could add domain-specific visualisations, simulations, dataset viewers, mathematical tools, AI-agent adapters, compute workers and exchange integrations. PULSE's research debugger is the central workspace; code editing and terminals support research rather than replace scientific reasoning.
+
+A lab can remain **private and offline**, invite named collaborators, or choose exactly which research fragments to publish. Public participation should never require surrendering the rest of the lab.
+
+### 5. Follow the science
+
+You discover a public research mission that interests you. Instead of repeatedly checking whether anything has changed, you subscribe.
+
+You might follow an entire project, a particular research track, a question, a claim, a class of observations or a topic such as battery materials. You can receive a new finding, challenge, revision or opportunity to contribute.
+
+![A scoped research exchange: private and public workspaces can publish selected research fragments, follow permitted events and request specific work without exposing their full lab.](assets/research-network.svg)
+
+The proposed public directory would provide discoverability and access-controlled event feeds. In PULSE, [LINKZ](https://github.com/clickbytes/LINKZ) could match permitted findings to relevant research questions, explain the connection and propose follow-up checks. You decide whether to investigate, reject or adopt a result. A correction or withdrawal should flag affected references for reassessment rather than erase history.
+
+A subscription grants notifications about permitted information, not access to a private lab or permission to automatically change its conclusions.
+
+### 6. Ask for help with more than a calculation
+
+Some projects need computing power. Others need a new perspective, a reproducible check or expertise that the lab does not have.
+
+| Request | Example |
+| --- | --- |
+| **Compute** | Run these approved calculations. |
+| **Verify** | Independently reproduce a reported result. |
+| **Review** | Examine the model, assumptions or methodology. |
+| **Question** | Help answer an unresolved scientific question. |
+| **Claim** | Test a precise, evidence-linked claim. |
+| **Direction** | Propose the next informative investigation. |
+| **Research track** | Investigate an alternative hypothesis or a bounded branch. |
+| **Collaboration** | Join a longer research effort with agreed responsibilities. |
+
+A **Research Work Package** defines the exact scope of the request, permitted context, frozen data and method versions, required deliverables, verification criteria, time or resource limits, attribution and any reserved reward. It can be offered to people, participating labs or approved AI agents.
+
+For instance, you might ask an outside researcher to investigate whether the three-day pattern survives two different ways of handling noisy data, rather than asking them to access your entire project.
+
+A research track is not necessarily a Git branch. It is an alternative path through the research questions, claims and experiments. The lab can review and merge the new evidence, investigate it independently, or decide not to adopt it.
+
+## ACT III — Mine knowledge
+
+### 7. What if we mined knowledge instead?
 
 ![Illustrated conversation: Al on the left tells Sam about Bitcoin; their discussion turns to using computing power and good ideas to mine knowledge.](assets/research-mining-chat.svg)
 
@@ -142,56 +165,85 @@ A small lab could also request help from a human researcher. Perhaps there is a 
 
 ### Research Mining
 
-What if the network rewarded not only computing power, but also the people who make that power more useful?
-
-| Your contribution | What could earn a reward |
+| Contribution | What could earn a reward |
 | --- | --- |
-| **Compute** | Completing and returning a verified research job. |
-| **Guide** | Proposing a testable direction that demonstrably improves a research process or its scientific value. |
-| **Discover** | Providing new, useful evidence that passes the agreed review criteria. |
+| **Compute** | Completing a verified research job. |
+| **Guide** | Providing a testable direction that demonstrably improves a research process or its scientific value. |
+| **Discover** | Providing new, useful evidence that passes agreed review criteria. |
 | **Verify** | Independently reproducing, challenging or disproving a claim. |
 
 You would not need to own the fastest computer. You might be the person who finds the right question, catches a broken assumption or suggests a more efficient experiment.
 
-Imagine Sky Survey Lab publishes a separate challenge: find a faster way to identify promising signals without losing detection accuracy. You propose screening the light curves with a cheaper method before the expensive analysis.
+### 8. Sometimes we need a direction, not another computer
 
-The lab records the proposal, compares it with its existing method on an agreed validation dataset, accounts for the cost of the new screening step and checks whether the improvement is reproducible. If it achieves the agreed target, you could qualify for a bonus that exceeds the reward for completing an ordinary batch.
+A researcher may have spent months investigating a question without knowing which direction to pursue next. More compute is not always the answer.
 
-That reward would come from a **separately funded research bounty**, not from newly created virtual money. An idea on its own does not guarantee a payment. A useful negative result, a reproducible failure or an independently validated correction could be equally valuable.
+**Research Compass** is a proposed workflow for sharing a bounded research context and inviting alternative directions.
 
-<details>
-<summary>How would research contributions be evaluated and rewarded fairly?</summary>
+You could publish the relevant prior work, testable hypotheses, claims with supporting and challenging evidence, experiments already attempted, negative results, unresolved questions and available resources. Other researchers could propose a missing variable, alternative explanation, new experiment, cheaper check or reason to stop.
 
-- A research challenge defines its budget, eligible contributions, comparison baseline, success criteria and review process before work begins.
-- Research proposals are recorded with their author(s), timestamps, relevant prior work, test plan and supporting evidence. Credit for an idea is not a claim of exclusive ownership over a scientific fact.
-- Rewards distinguish verified execution from independently demonstrated scientific or methodological value. No reward should depend on producing a positive result, confirming a preferred theory or submitting a large volume of untested ideas.
-- Independent reviewers check novelty where relevant, compare methods under agreed conditions and examine reproducibility, uncertainty, costs and possible adverse trade-offs. Results and attribution are subject to correction and appeal.
-- Shared discoveries can divide a predeclared reward among contributors according to a transparent attribution policy. Duplicate claims cannot multiply the same bounty.
-- Higher-value contributions could earn more credits. A separate sponsor-funded monetary bounty could be explored later, only with real funding and a defined payout process. Neither money nor credit rewards are guaranteed.
+![Research Compass: a blocked question can branch into multiple competing test plans, which are compared and independently assessed before a research decision.](assets/research-compass.svg)
 
-</details>
+A proposed direction must be testable; its evidence and assumptions must be explicit. The lab reviews it, agrees on a comparison and authorises only the work it chooses. After a controlled test, the lab can continue, change direction, conclude, or return an inconclusive result.
+
+Sky Survey Lab might publish a separate challenge: can someone identify promising signals faster without losing detection accuracy? You propose a cheaper screening method before expensive analysis. The lab compares the methods on agreed validation data, counts total cost and checks reproducibility. If the agreed target is met, you could qualify for a separately budgeted research bonus.
+
+Neither an untested idea nor agreement with the lab's preferred hypothesis guarantees a reward. A rigorous negative result or a well-founded decision to abandon an unproductive path may be equally valuable.
+
+### 9. What could your research unlock?
+
+A small result may help many other projects: a validated data-processing method could improve several surveys, a more reliable measurement could refine multiple models, or a counterexample could prevent costly follow-up on an invalid assumption.
+
+This is **Research Leverage**: the potential for a result to open, improve, redirect or close other investigations. These relationships should be expressed as hypotheses or scoped, evidence-linked dependencies, not promises of future discoveries.
+
+Different missions have different difficulty, potential impact, costs, risks, urgency, feasibility and verification needs. A finite computation and an open foundational question are not comparable simply because one is more difficult.
+
+Rather than a global leaderboard declaring which science is worth more, we propose a **multidimensional research profile**. It describes the specific work package or direction, the people assessing it, supporting reasons, uncertainty, and what further research might be unlocked. Participants and labs choose according to their own priorities; funders define reward criteria before work starts.
+
+The illustrative difficulty levels run from D1 (run an existing bounded check) to D5 (an open research question). Difficulty is not value, and no global numerical score determines scientific truth or payouts.
+
+### 10. Finish what you started
+
+**The purpose of research credits is to help people finish the research they have already devoted themselves to.**
+
+A researcher or an independent lab may have invested months or years in a promising project, only to run out of time, expertise or computing capacity before reaching a conclusion. By contributing to other research, they could earn credits and use them to request the remaining calculations, independent checks or specialist assistance their own project needs.
+
+Remember your ten verified star-survey batches? Tomorrow you could use the ten credits earned to request up to ten outside checks at the same example rate. Sky Survey Lab could volunteer its computers this time.
+
+Research credits are proposed accounting units for exchanging services, not cryptocurrency, cash or guaranteed income. A paid job reserves its maximum payout; accepted work is paid once, unused reservations are released, and research bounties have separately funded budgets. Volunteer opportunities, sponsor allocations or community research grants could help newcomers who have no credits. Reward and verification policies need to be tested before deployment.
+
+The goal is not to accumulate credits for their own sake. Completion means reaching a defensible conclusion, including a negative result or a justified decision to stop. The network cannot guarantee that a problem is solvable or that resources will be available.
 
 **You don't have to be the person who discovers the answer. You might be the person who points everyone towards the right question.**
 
-## 8. Could we actually build it?
+## ACT IV — Make it possible
 
-<details>
-<summary>What would be needed for a first prototype?</summary>
+### 11. Independent projects, shared opportunity
 
-1. A small job exchange with independent lab and contributor accounts, job manifests and explicit resource and reward limits.
-2. A browser worker running only approved, versioned calculations on synthetic or public research datasets; no arbitrary remote commands or hidden background execution.
-3. Reproducible result records with data and method versions, independent validation, failure handling and scientific-review status separate from execution status.
-4. A test ledger that reserves, transfers and releases example credits, prevents duplicate payment and records decisions.
-5. A small research-challenge pilot with auditable proposals, independently verified outcomes, bounded rewards and recognition for useful negative results.
-6. Only after these mechanisms work: investigate a native desktop worker, compatible GPU workloads, bounded human or AI research requests and real sponsor-funded bounties.
+| Project | Proposed responsibility |
+| --- | --- |
+| **QUANTUM-LEAP** | Public research discovery, optional collaboration, scoped work exchange, verification settlement and credit accounting. |
+| **[PULSE](https://github.com/clickbytes/PULSE)** | An independently developed extensible research IDE: local laboratories, evidence graphs, data, research decisions, agents and execution requests. |
+| **[LINKZ](https://github.com/clickbytes/LINKZ)** | Independently developed knowledge-exchange research: typed, evidence-linked subscriptions, cross-project proposals and reviewed changes; planned as a capability within PULSE. |
+| **[LAMB](https://github.com/clickbytes/LAMB)** | Independently researched language and typed operations; a possible future, optional tool for specifying and executing research workflows. |
 
-The prototype should measure accepted work per unit of time and energy, the accuracy of results against reference data, verification overhead, resource-limit behaviour and the rate of incorrect or duplicate submissions. A useful research direction should be compared with a predefined baseline.
+No lab should have to install every project or use a particular language to participate. PULSE could operate offline without QUANTUM-LEAP. The network could be accessible through a web client or documented interfaces without PULSE. LAMB and LINKZ remain separately developed and must not become mandatory prerequisites for a first worker.
 
-The network would need explicit consent, vetted workloads, isolation, provenance, data permissions, privacy protections, anti-abuse controls and a way to revoke jobs. An external worker should receive no more data or privileges than its approved job requires. Sensitive datasets and untrusted executable submissions are outside the first prototype.
+For PULSE, the desktop workspace on Windows and Linux remains the first target. A future web/PWA client could support public research browsing, lightweight interactions and approved work; Android could offer subscriptions, reviews, notifications and remote lab supervision. Dedicated workers could run separately on opted-in machines. A full mobile research IDE, unattended browser execution and deployment on every platform are not promised.
 
-This repository currently contains a concept walkthrough and visual mockups, not an implemented exchange, running research worker, credit ledger or verified reward mechanism.
+### 12. Could we actually build it?
 
-</details>
+1. Begin with a local synthetic research workflow and a small public mission catalogue; preserve the distinction between computation and scientific assessment.
+2. Build a minimal job exchange and approved browser worker for bounded tasks on public or synthetic data, with explicit opt-in and resource targets.
+3. Add a test credit ledger, reservation and verification rules, provenance, dispute handling and duplicate-payment protection.
+4. Pilot scoped public subscriptions, researcher work packages and independently evaluated Research Compass proposals.
+5. Explore optional PULSE exchange adapters, LINKZ event matching, native workers, web/mobile access and applicable LAMB experiments only after the underlying contracts and safety checks work.
+
+The first prototype would measure accepted work per time and energy, accuracy compared with reference data, verification overhead, reproducibility, user control and the cost of obtaining a useful research direction. Arbitrary remote commands, sensitive data and high-risk workloads are outside the first pilot.
+
+**Project status:** this repository contains a concept walkthrough, visual mockups and a proposed architecture, not an implemented public research network, live credit economy, working PULSE integration or verified scientific result.
+
+For the detailed proposed interfaces, contribution lifecycle, profiles, consent, knowledge governance and MVP acceptance criteria, read [Research Network — design and boundaries](docs/RESEARCH_NETWORK.md).
 
 ---
 
