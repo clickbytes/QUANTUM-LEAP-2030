@@ -80,7 +80,7 @@ function search(t, f) {
     for (let b = 0; b < bins; b++) {
       const k = c[b]+c[(b+1)%bins]; if (k < 5) continue;
       const depth = -(s[b]+s[(b+1)%bins])/k, snr = depth/sigma*Math.sqrt(k);
-      if (snr > best.snr && repeats(t, f, mean, sigma, p, bins, b)) best = {snr, period:p, depth};
+      if (snr > 8 && snr > best.snr && repeats(t, f, mean, sigma, p, bins, b)) best = {snr, period:p, depth};
     }
   }
   return best;
