@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUANTUM-LEAP - scan the sky (synthetic demo)</title>
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9198a1;--line:#30363d;--soft:#161b22;--link:#4493f8;--acc:#75eaff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:920px;margin:24px auto;padding:32px;border:1px solid var(--line);border-radius:8px}
+h1,h2{border-bottom:1px solid var(--line);padding-bottom:.3em}h2{margin-top:2em}
+a{color:var(--link);text-decoration:none}img{max-width:100%;display:block;margin:16px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid var(--line);padding:6px 12px;text-align:left;vertical-align:top}
+tr:nth-child(even){background:var(--soft)}
+blockquote{margin:16px 0;padding:0 1em;color:var(--mut);border-left:4px solid var(--line)}
+pre,code{font-family:Consolas,monospace;background:var(--soft);border-radius:6px}pre{padding:14px;overflow:auto}code{padding:1px 5px}pre code{padding:0}
+.note{font-size:13px;color:#e3b341;border:1px dashed #9e6a03;border-radius:6px;padding:8px 12px}
+.demo{background:#101a33;border:1px solid #344664;border-radius:12px;padding:20px;margin:16px 0}
+.demo .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button{background:var(--acc);color:#08111f;border:0;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer}
+button.alt{background:transparent;color:var(--fg);border:1px solid #53769e}button:disabled{opacity:.4;cursor:default}
+progress{width:100%;height:10px;accent-color:var(--acc)}
+canvas{width:100%;height:180px;background:#0b1329;border-radius:8px}
+#log{font:13px Consolas,monospace;color:#b9c8e6;white-space:pre-wrap;min-height:3em}
+.chat{background:#0d1630;border:1px solid #344664;border-radius:12px;padding:16px}
+.msg{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.msg img{width:56px;margin:0;flex:none}
+.msg p{margin:0;padding:8px 14px;border-radius:12px;max-width:75%;background:#282142;border:1px solid #6d5288}
+.msg b{font-size:12px;color:#edb0ff}.msg.sam{flex-direction:row-reverse}.msg.sam p{background:#172e46;border-color:#3b6f86}.msg.sam b{color:#84e5fa}
+</style>
+</head>
+<body>
+<main>
+<h1>Scan the sky</h1>
+<p>A demo of the proposed browser worker. The stars are <strong>synthetic</strong>, everything runs on your computer and nothing is sent anywhere. Pick a pace, press start, pause or stop at any time.</p>
+<div class="demo">
+  <strong>Batch AE-042</strong> · 100 synthetic stars · 10 days each
+  <div class="row">
+    <button id="start">Start scanning</button>
+    <button id="pause" class="alt" disabled>Pause</button>
+    <button id="stop" class="alt" disabled>Stop</button>
+    <label>Pace <input id="cpu" type="range" min="5" max="80" value="25"> <span id="cpuv">25%</span> of one thread</label>
+  </div>
+  <progress id="bar" max="100" value="0"></progress>
+  <div class="row"><span id="stat">Idle. 0 of 100 stars checked.</span></div>
+  <canvas id="plot" width="840" height="180"></canvas>
+  <div id="log">Signals will appear here.</div>
+  <div class="row">
+    <label class="alt">Scan your own sample (CSV: time_days,flux) <input id="file" type="file" accept=".csv"></label>
+    <button id="save" class="alt" disabled>Download result (JSON)</button>
+  </div>
+</div>
+
+<p><a href="https://github.com/clickbytes/QUANTUM-LEAP-2030">Back to the walkthrough</a></p>
+</main>
+<script id="worker" type="text/js-worker">
+function search(t, f) {
+  const n = t.length, mean = f.reduce((a,b)=>a+b,0)/n;
+  const sorted = f.map(v=>Math.abs(v-mean)).sort((a,b)=>a-b);
+  const sigma = 1.4826*sorted[n>>1] || 1e-6;
+  const span = t[n-1]-t[0];
+  let best = {snr:0, period:0, depth:0};
+  for (let p = 0.7; p <= 5; p += Math.max(0.001, 0.05*p/span)) {
+    const bins = Math.max(10, Math.round(p/0.05)), s = new Float64Array(bins), c = new Uint32Array(bins);
+    for (let i = 0; i < n; i++) { const b = Math.floor((t[i]%p)/p*bins)%bins; s[b] += f[i]-mean; c[b]++; }
+    for (let b = 0; b < bins; b++) {
+      const k = c[b]+c[(b+1)%bins]; if (k < 5) continue;
+      const depth = -(s[b]+s[(b+1)%bins])/k, snr = depth/sigma*Math.sqrt(k);
+      if (snr > best.snr) best = {snr, period:p, depth};
+    }
+  }
+  return best;
+}
+function rng(seed){return()=>(seed=(seed*16807)%2147483647)/2147483647;}
+function star(i) {
+  const r = rng(1000+i*7919); for (let k=0;k<5;k++) r();
+  const t=[], f=[];
+  for (let j=0;j<1000;j++) {
+    const x=j*0.01; let v=1+0.0015*Math.sqrt(-2*Math.log(r()))*Math.cos(6.283185*r());
+    if (i===78 && Math.abs(((x-2+1.5)%3)-1.5)<0.05) v-=0.01;
+    t.push(x); f.push(v);
+  }
+  return {t,f};
+}
+let i=1, cpu=25, paused=false, custom=null;
+function step() {
+  if (paused) return;
+  const d = custom || star(i), start = performance.now(), res = search(d.t, d.f), ms = performance.now()-start;
+  postMessage({i, total: custom?1:100, res, t:d.t, f:d.f});
+  if (++i <= (custom?1:100)) timer = setTimeout(step, Math.max(15, ms*(100-cpu)/cpu));
+}
+let timer;
+onmessage = e => {
+  const m = e.data;
+  if (m.cpu) cpu = m.cpu;
+  if (m.cmd==='start') { custom = m.sample||null; i=1; paused=false; clearTimeout(timer); step(); }
+  if (m.cmd==='pause') { paused = !paused; clearTimeout(timer); if (!paused) step(); }
+};
+</script>
+<script>
+const $ = id => document.getElementById(id);
+let w, found = [], checked = 0;
+function draw(t, f) {
+  const c = $('plot'), g = c.getContext('2d');
+  let lo = Infinity, hi = -Infinity; for (const v of f) { lo = Math.min(lo,v); hi = Math.max(hi,v); }
+  const span = t[t.length-1]-t[0] || 1;
+  g.clearRect(0,0,c.width,c.height); g.fillStyle = '#75eaff';
+  t.forEach((x,k)=>g.fillRect((x-t[0])/span*(c.width-10)+5, c.height-10-(f[k]-lo)/((hi-lo)||1)*(c.height-20), 2, 2));
+}
+function idle() { $('pause').disabled = $('stop').disabled = true; $('start').disabled = false; $('pause').textContent = 'Pause'; }
+function run(sample) {
+  if (w) w.terminate();
+  w = new Worker(URL.createObjectURL(new Blob([$('worker').textContent], {type:'text/javascript'})));
+  found = []; checked = 0; $('log').textContent = 'No signals yet.'; $('save').disabled = true;
+  $('start').disabled = true; $('pause').disabled = $('stop').disabled = false;
+  w.onmessage = e => {
+    const {i,total,res,t,f} = e.data; checked = i;
+    $('bar').value = i/total*100;
+    $('stat').textContent = (sample?'Your sample: ':'') + i + ' of ' + total + ' checked. Signals: ';
+    const hit = res.snr > 8;
+    if (hit) { found.push({star: sample?'your sample':i, period_days:+res.period.toFixed(3), depth_percent:+(res.depth*100).toFixed(2), snr:+res.snr.toFixed(1)});
+      $('log').textContent = found.map(x=>'Signal: '+(typeof x.star==='number'?'star '+x.star:x.star)+', period '+x.period_days+' d, depth '+x.depth_percent+'%  (needs review)').join('\n'); }
+    $('stat').textContent += found.length;
+    if (hit || sample || !found.length) draw(t,f);
+    if (i >= total) { if (!found.length) $('log').textContent = 'No repeating dip above the threshold. That still counts.'; $('save').disabled = false; idle(); }
+  };
+  w.postMessage({cmd:'start', cpu:+$('cpu').value, sample});
+}
+$('start').onclick = () => run(null);
+$('pause').onclick = () => { w.postMessage({cmd:'pause'}); $('pause').textContent = $('pause').textContent==='Pause'?'Resume':'Pause'; };
+$('stop').onclick = () => { w.terminate(); $('stat').textContent = 'Stopped after ' + checked + ' checks.'; idle(); };
+$('cpu').oninput = () => { $('cpuv').textContent = $('cpu').value+'%'; if (w) w.postMessage({cpu:+$('cpu').value}); };
+$('file').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const rows = (await file.text()).split(/\r?\n/).map(l=>l.split(',').map(Number))
+    .filter(r=>r.length>=2 && r.every(Number.isFinite) && r[0]!==null).sort((a,b)=>a[0]-b[0]);
+  e.target.value = '';
+  if (rows.length < 50 || rows.length > 100000) { $('log').textContent = 'Need between 50 and 100000 numeric rows: time_days,flux'; return; }
+  const t0 = rows[0][0];
+  run({t: rows.map(r=>r[0]-t0), f: rows.map(r=>r[1])});
+};
+$('save').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({batch:'AE-042', checked, signals:found, note:'synthetic demo'}, null, 2)], {type:'application/json'}));
+  a.download = 'result.json'; a.click();
+};
+</script>
+</body>
+</html>
