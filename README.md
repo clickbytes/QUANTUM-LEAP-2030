@@ -6,7 +6,7 @@
 
 | Exists today | Proposed, not built |
 | --- | --- |
-| This walkthrough, a [design document](docs/RESEARCH_NETWORK.md), a [synthetic demo](docs/scan.html), an [example sample](samples/AE-042-star078) | Job exchange, real data, accounts, credits |
+| This walkthrough, a [design document](docs/RESEARCH_NETWORK.md), a [synthetic demo](https://clickbytes.github.io/QUANTUM-LEAP-2030/docs/scan.html), an [example sample](https://github.com/clickbytes/QUANTUM-LEAP-2030/tree/main/samples/AE-042-star078) | Job exchange, real data, accounts, credits |
 
 > Unofficial fan concept, not affiliated with *Quantum Leap*. Results and rewards are invented; 2030 is not a schedule. Real related projects: [BOINC](https://boinc.berkeley.edu/), [Science United](https://scienceunited.org/).
 
@@ -18,7 +18,7 @@ Open a tab, pick a pace, press start. Your browser looks for repeating dips in s
 
 ![The demo scanner with one signal found on star 78.](assets/scan.png)
 
-**Try it:** download this repository and open [`docs/scan.html`](docs/scan.html). Nothing is sent anywhere, and you can load your own CSV.
+**[Try it in your browser](https://clickbytes.github.io/QUANTUM-LEAP-2030/docs/scan.html)**, on synthetic stars. Your data is not sent anywhere, and you can load your own CSV.
 
 ## Choose a mission
 
