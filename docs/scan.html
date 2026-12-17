@@ -55,15 +55,18 @@ canvas{width:100%;height:180px;background:#0b1329;border-radius:8px}
 <p><a href="https://github.com/clickbytes/QUANTUM-LEAP-2030">Back to the walkthrough</a></p>
 </main>
 <script id="worker" type="text/js-worker">
-// a signal must dip in at least two different cycles of the trial period
-function repeats(t, f, mean, p, bins, b, depth) {
-  const sum = new Map();
+// a repeating signal must stay clear after its strongest cycle is removed
+function repeats(t, f, mean, sigma, p, bins, b) {
+  const sum = new Map(); let S = 0, K = 0;
   for (let i = 0; i < t.length; i++) {
     if ((Math.floor((t[i]%p)/p*bins)%bins - b + bins) % bins > 1) continue;
-    const c = Math.floor(t[i]/p), v = sum.get(c) || [0,0]; v[0] += f[i]-mean; v[1]++; sum.set(c, v);
+    // count cycles from the window start, so one dip is never split across two
+    const c = Math.floor((t[i] - b*p/bins)/p), v = sum.get(c) || [0,0];
+    v[0] += f[i]-mean; v[1]++; sum.set(c, v); S += f[i]-mean; K++;
   }
-  let dips = 0; for (const [s,k] of sum.values()) if (k >= 3 && -s/k > depth/2) dips++;
-  return dips >= 2;
+  let top = [0,0]; for (const v of sum.values()) if (v[0] < top[0]) top = v;
+  const k = K - top[1];
+  return k > 0 && -(S - top[0])/k/sigma*Math.sqrt(k) > 5.5;
 }
 function search(t, f) {
   const n = t.length, mean = f.reduce((a,b)=>a+b,0)/n;
@@ -77,7 +80,7 @@ function search(t, f) {
     for (let b = 0; b < bins; b++) {
       const k = c[b]+c[(b+1)%bins]; if (k < 5) continue;
       const depth = -(s[b]+s[(b+1)%bins])/k, snr = depth/sigma*Math.sqrt(k);
-      if (snr > best.snr && repeats(t, f, mean, p, bins, b, depth)) best = {snr, period:p, depth};
+      if (snr > best.snr && repeats(t, f, mean, sigma, p, bins, b)) best = {snr, period:p, depth};
     }
   }
   return best;
